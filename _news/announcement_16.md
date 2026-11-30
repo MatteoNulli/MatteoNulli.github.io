@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-📝 New research out! <b>["SteerSearch: Interactive Search Reasoning with Mid-Response Steering"](https://arxiv.org/abs/2610.24287)</b>. Amazing work by [Udit Thakur](https://arxiv.org/abs/2610.24287) on enabling mid-response steering of search reasoning agents. 🔎
+📝 New research out! "[SteerSearch: Interactive Search Reasoning with Mid-Response Steering](https://arxiv.org/abs/2610.24287)". Amazing work by [Udit Thakur](https://nl.linkedin.com/in/thakurudit) leading the efforts on the first open-source mid-response steering version of search reasoning models. 🔎
