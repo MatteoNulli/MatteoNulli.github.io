@@ -52,7 +52,7 @@ social: true # includes social icons at the bottom of the page
   <a href="#about">scroll ↓</a>
 </div>
 <div class="bored-link-row">
-  <a class="bored-link" href="https://chromedino.com/" target="_blank" rel="noopener noreferrer">or peak procrastination</a>
+  <a class="bored-link" href="https://chromedino.com/" target="_blank" rel="noopener noreferrer">or procrastinate</a>
 </div>
 
 <section id="about" markdown="1">
