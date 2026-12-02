@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Part of [Nova 111 Student List](https://www.novatalent.com/111-list/the-nova-111-student-list-italy-2025#:~:text=Data%20Analytics%20%26%20Physics-,Matteo%20Nulli,-Mathematics%2C%20Data%20Analytics) for 2025, among the most promising itaian students in my field! Read more under [more/](projects/).
+<img src="/assets/img/nova_logo.jpg" alt="Nova Talent" style="height:1.2em; vertical-align:-0.25em; border-radius:3px;"> Selected among the 10 most promising italian students in my field. [See me](projects/) in the [Nova 111 Student List](https://www.novatalent.com/111-list/the-nova-111-student-list-italy-2025#:~:text=Data%20Analytics%20%26%20Physics-,Matteo%20Nulli,-Mathematics%2C%20Data%20Analytics) for 2025.

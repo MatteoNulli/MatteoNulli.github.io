@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I joined the University of Amsterdam to pursue the [Master in Aritifcial Intelligence](https://www.uva.nl/shared-content/programmas/en/masters/artificial-intelligence/artificial-intelligence.html) 
+<img src="/assets/img/uva_logo.svg" alt="University of Amsterdam" style="height:1.2em; vertical-align:-0.25em;"> I joined the University of Amsterdam to pursue the [Master in Aritifcial Intelligence](https://www.uva.nl/shared-content/programmas/en/masters/artificial-intelligence/artificial-intelligence.html) 
