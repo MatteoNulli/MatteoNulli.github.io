@@ -3,8 +3,8 @@ layout: page
 title: eBay AI Week 2026
 description: Presenting our latest research at eBay AI Week in San Jose 🌉
 img: assets/img/aiweek2026_1.jpg
-importance: 1
-category: other
+importance: 2
+category: research
 related_publications: false
 ---
 

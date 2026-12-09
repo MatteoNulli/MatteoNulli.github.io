@@ -3,7 +3,7 @@ layout: page
 title: Nova 111 Student List 2025
 description: Among the most promising Italian Students
 img: assets/img/nova_me.png
-importance: 1
+importance: 4
 category: research
 related_publications: false
 ---

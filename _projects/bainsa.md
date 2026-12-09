@@ -3,7 +3,7 @@ layout: page
 title: BAINSA
 description: Bocconi AI & Neuroscience Student Association
 img: assets/img/bainsa.png
-importance: 3
+importance: 5
 category: research
 related_publications: false
 ---

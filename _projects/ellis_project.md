@@ -3,7 +3,7 @@ layout: page
 title: ELLIS Honours Student 2025
 description: Part of ELLIS Honours Students for the Master of AI
 img: assets/img/ellis_cees.png
-importance: 1
+importance: 3
 category: research
 related_publications: false
 ---
