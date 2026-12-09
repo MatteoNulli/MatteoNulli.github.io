@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-<img src="/assets/img/hpe_logo.png" alt="HPE" style="height:1.15em; vertical-align:-0.2em; background:#fff; padding:2px; border-radius:4px;"> Guest speaker at <b>HPE</b> on AI/ML Research & Development, with a talk at the Fastweb HQ in Milan. 🎤
+<img src="/assets/img/hpe_logo.png" alt="HPE" style="height:0.78em; vertical-align:-0.05em; background:#fff; padding:2px; border-radius:4px;"> Guest speaker at an <b>[HPE](https://www.hpe.com/us/en/home.html)</b> event on AI/ML Research & Development, hosted at the [Fastweb](https://www.fastweb.it/) HQ in Milan. 🎤
