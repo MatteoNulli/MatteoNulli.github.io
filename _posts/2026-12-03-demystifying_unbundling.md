@@ -58,9 +58,9 @@ The whole contribution rests on one deceptively simple observation: when we reac
 
 Today there are broadly three ways to get pixels into a language model:
 
-1. **Pretrained encoder** (e.g. CLIP / SigLIP), frozen or fine-tuned alongside the LLM — the LLaVA recipe (<a href="#visual-instruction-tuning-2023">Liu et al., 2023</a>).
-2. **Encoder trained from scratch**, jointly with the multimodal backbone.
-3. **Encoder-free**, feeding pixel patches straight into the decoder.
+1. **Pretrained encoder** (e.g. CLIP / SigLIP), frozen or fine-tuned alongside the LLM — the LLaVA recipe (<a href="#visual-instruction-tuning-2023">Liu et al., 2023</a>). <span style="color:#555;">*Used by LLaVA-1.5, Gemma 4.*</span>
+2. **Encoder trained from scratch**, jointly with the multimodal backbone. <span style="color:#555;">*Used by Qwen3.5, Kimi-K3.*</span>
+3. **Encoder-free**, feeding pixel patches straight into the decoder. <span style="color:#555;">*Used by Inkling, Gemma 4.*</span>
 
 The problem with comparing published models across these families is that they *also* differ in data, architecture, and compute — so you can never tell which knob actually moved the needle. The key insight of <a href="#unbundling-2026">Brown et al. (2026)</a> is that a conventional pretrained encoder bundles **three independent design choices**:
 
@@ -162,9 +162,9 @@ The paper's one-line recommendation sums it up: **dedicated vision capacity, tra
 
 ## Why Early Layers? Reading the Visual Tokens Inside the LLM
 
-Takeaway 3 is the one I kept thinking about. *Why* should vision capacity be most valuable in the **first** layers and nearly useless in the last? Intuitively it made sense to me: if the model is going to use visual information to reason, it needs that information processed and integrated *before* the bulk of reasoning happens. But intuition is not evidence.
+Takeaway 3 is the one I kept thinking about. *Why* should vision capacity be most valuable in the **first** layers and nearly useless in the last? Intuitively it made sense to me: if the model is going to use visual information to reason, it needs that information processed and integrated *before* the bulk of reasoning happens. 
 
-The evidence comes from a second, independent paper that never set out to answer this architectural question at all — it set out to *interpret* what visual tokens mean once they are inside the LLM: **LatentLens: Revealing Highly Interpretable Visual Tokens in LLMs** (<a href="#latentlens-2026">Krojer et al., 2026</a>, ICML 2026).
+A clue comes from a second, independent paper that never set out to answer this architectural question at all — it set out to *interpret* what visual tokens mean once they are inside the LLM: **LatentLens: Revealing Highly Interpretable Visual Tokens in LLMs** (<a href="#latentlens-2026">Krojer et al., 2026</a>, ICML 2026).
 
 #### The tool: LatentLens vs. LogitLens
 
@@ -210,20 +210,30 @@ Across **15 VLMs** (9 controlled combinations of OLMo-7B / Qwen2-7B / LLaMA3-8B 
 
 With LatentLens, **the majority of visual tokens are interpretable across all studied models and all layers — including layer 0**, in the 60–85% range, where LogitLens had reported under 25% at lower layers. Visual tokens were never uninterpretable; we were just holding the wrong ruler.
 
-#### The clincher: the "Mid-Layer Leap"
+#### A subtlety: the "Mid-Layer Leap"
 
-Here is the part that, to me, directly explains Takeaway 3. When you ask *which* text representations a visual token is closest to, the answer is not the layer-matched ones. Even at the very **input** (layer 0), a visual token aligns most strongly with **mid-layer** text representations (around layers 8–16). For OLMo-7B + SigLIP, the nearest neighbors of a layer-0 visual token are predominantly from *layer 8*.
+When you ask *which* text representations a visual token is closest to, the answer is not the layer-matched ones. Even at the very **input** (layer 0), a visual token aligns most strongly with **mid-layer** text representations (around layers 8–16). For OLMo-7B + SigLIP, the nearest neighbors of a layer-0 visual token are predominantly from *layer 8*.
 
-In other words: the moment a visual token enters the LLM, it is **already sitting in semantic, mid-level space** — not raw lexical space. The lightweight projector isn't just translating pixels to word-embeddings; it is landing them where the model's *contextualized meaning* lives. (This is also, the authors note, why a shallow MLP projector suffices at all, and it lends support to the <a href="#platonic-2024">Platonic Representation Hypothesis</a> — that vision and language systems converge to a shared representational geometry.)
+In other words, in an **encoder + projector** VLM the visual tokens enter the LLM **already sitting in semantic, mid-level space** — not raw lexical space. The lightweight projector isn't just translating pixels to word-embeddings; it lands them where the model's *contextualized meaning* lives. (This is also why a shallow MLP projector suffices, and it supports the <a href="#platonic-2024">Platonic Representation Hypothesis</a> — that vision and language systems converge to a shared representational geometry.)
 
-#### Tying the two papers together
+#### "But wait — in-fusion has no encoder"
 
-Put the two results side by side:
+Here we have to be careful, because the two papers describe **different paradigms**, and glossing over that would make the link bogus. LatentLens studies encoder + projector VLMs: by the time a visual token reaches layer 0, a full vision encoder has *already* done the heavy lifting — which is *why* the token is semantic from the start. In-fusion (Unbundling) has **no encoder**: raw image patches are fed straight in, so at the first layers the visual tokens carry *very little* semantic meaning. So the statement "visual tokens are semantic the moment they enter the LLM" is a property of the **encoder** paradigm, and it does **not** transfer to in-fusion.
 
-- **Unbundling** says: dedicated vision capacity is most valuable in the **earliest backbone layers**, and nearly worthless if added late.
-- **LatentLens** says: visual tokens arrive **already aligned to mid-layer semantic representations**, and are richly interpretable from layer 0 onward.
+Does the bridge survive? It does — but the right bridge is *not* "tokens are already semantic." It is this:
 
-These are the same story told from two directions. If visual information is already in a rich, semantically-contextualized state as it enters the stack, then the **early layers are precisely where there is something to work with** — where a little dedicated vision computation can shape and integrate that signal before the model commits to an answer. Spend your vision budget there and it compounds through the rest of the network; spend it at layer 21 and you are decorating a decision that has already been made. The early-layer conclusion didn't just *make sense* — the interpretability of visual tokens shows it almost *had* to be true.
+<p align="center"><code>The transformation from raw visual signal to language-aligned semantics is a front-of-stack operation.</code></p>
+
+Both papers are telling us *where that transformation lives* — they just sit on opposite sides of it:
+
+- In **encoder + projector**, the transformation is **outsourced** to a dedicated module that runs *before* the LLM. LatentLens measures the *result*: tokens arrive already in mid-level semantic space and stay interpretable throughout.
+- In **in-fusion**, there is no such module, so the **early backbone layers must perform that transformation themselves**. That is exactly why dedicated vision capacity has to sit in layers 1–8, and why pushing it to layers 21–28 collapses performance: by mid-stack the tokens must *already have become* semantic, or the rest of the network has nothing to reason over. Late capacity tries to build the bridge after everyone has crossed the river.
+
+Seen this way the two results are complementary, not contradictory: one shows the vision→semantic transformation *already completed* (encoder), the other shows *where it must happen* once you remove the encoder (early). And the deeper claim underneath both **is** paradigm-independent — vision and language representation spaces are structurally close (LatentLens finds even <a href="#dinov2-2024">DINOv2</a>, trained with *no* language supervision, highly interpretable). That structural compatibility is why a *small* amount of early vision capacity is enough to map patches into the shared geometry: in-fusion isn't building a bridge from nothing, the two shores were already near.
+
+#### A prediction worth testing
+
+To be honest about it: LatentLens never looked at an in-fusion model, so the link above is a **hypothesis**, not a measurement. But it is a *falsifiable* one. Run LatentLens across the layers of an in-fusion VLM and you should see visual tokens start **uninterpretable** at layer 0 (they are raw patches) and **become** interpretable across precisely the early layers where the vision-only \\( \Delta W \\) modules live — then plateau. If instead they only turned interpretable deep in the stack, the early-placement story would be in trouble. That experiment is, to me, the obvious next step joining these two papers.
 
 
 ## Conclusions & Key Takeaways
@@ -270,10 +280,10 @@ Here are the **key takeaways** to carry into your next VLM:
 
 - *Stop paying for priors you don't need:* under matched compute, a jointly-trained-from-scratch encoder matches a pretrained one — the separate pretraining stage is a convenience, not a requirement.
 - *Reserve capacity for vision:* it is **vision-only parameters**, not raw parameter count, that drive visual understanding. Widening the shared trunk does not substitute.
-- *Go early:* if you add that capacity in-fusion, concentrate it in the **first layers** — that is where visual tokens are already semantically "live" (<a href="#latentlens-2026">Krojer et al., 2026</a>), and where it buys the most, especially for OCR and charts. It also serves faster.
-- *Interpretability and architecture agree:* the "early layers matter" result and the "visual tokens are interpretable from layer 0" result are two views of the same alignment phenomenon.
+- *Go early:* if you add that capacity in-fusion, concentrate it in the **first layers** — that is where the raw-visual→semantic transformation has to happen, and where it buys the most, especially for OCR and charts. It also serves faster.
+- *Interpretability backs the intuition:* <a href="#latentlens-2026">LatentLens</a> shows vision and language spaces are structurally close, so early layers can map patches into semantic space cheaply — though confirming this *inside* an in-fusion model is still an open experiment.
 
-If you only read one VLM-design paper this year, make it <a href="#unbundling-2026">Unbundling Multimodal Vision Encoding</a> — and read it next to <a href="#latentlens-2026">LatentLens</a> to understand *why* its central result holds.
+If you only read one VLM-design paper this year, make it <a href="#unbundling-2026">Unbundling Multimodal Vision Encoding</a> — and read it next to <a href="#latentlens-2026">LatentLens</a> to see how its early-layer result connects to the way VLMs actually represent vision.
 
 
 ## Citation
