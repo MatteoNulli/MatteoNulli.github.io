@@ -2,7 +2,8 @@
 layout: cv 
 permalink: /resume/
 title: resume
-nav: true
+published: false # keep the resume off the public site (page is not generated)
+nav: false
 nav_order: 3
 cv_pdf: Long_Resume.pdf
 description: Here you can find my curriculum vitae and download the pdf on the top right.

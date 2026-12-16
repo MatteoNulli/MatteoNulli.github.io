@@ -3,8 +3,8 @@ layout: page
 title: more
 permalink: /more/
 description: Some <b>more</b> things I do 📚 📷 
-# nav: true
-nav_order: 4
+nav: true
+nav_order: 3
 display_categories: [research,other]
 horizontal: false
 ---

@@ -8,9 +8,6 @@ children:
   - title: news
     permalink: /news/
   - title: divider
-  - title: more
-    permalink: /more/
-  - title: divider
   - title: contact
     permalink: /#contact
 ---
