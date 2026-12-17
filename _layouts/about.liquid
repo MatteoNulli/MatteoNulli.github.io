@@ -85,6 +85,45 @@ layout: default
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
   }
 
+  /* Crossfade: two stacked photos, swap on hover */
+  .hero-img-wrap {
+    position: relative;
+    width: min(360px, 80vw);
+    aspect-ratio: 1 / 1;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-img-wrap .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    box-shadow: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .hero-img-wrap .hero-img-alt {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  .hero-img-wrap:hover .hero-img-alt {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-img-wrap:hover .hero-img-primary {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-img-wrap .hero-img { transition: opacity 0.2s linear; transform: none; }
+    .hero-img-wrap .hero-img-alt { transform: none; }
+  }
+
   .hero-socials a[href^="mailto:"] {
     display: none !important;
   }

@@ -548,3 +548,69 @@ html.reveal-enabled {
     opacity: 0.7;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * 16. Hover micro-interactions
+ * ------------------------------------------------------------------------ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* "more" project cards: thumbnail zooms gently within its clipped frame */
+  .projects .card img.card-img-top,
+  .projects .card .card-img {
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .projects .card:hover img.card-img-top,
+  .projects .card:hover .card-img {
+    transform: scale(1.06);
+  }
+
+  /* News logos pop when you hover the row */
+  .news table td img {
+    transition: transform 0.2s ease;
+    transform-origin: center;
+  }
+  .news table tr:hover td img {
+    transform: scale(1.18);
+  }
+
+  /* Social icons spring up on hover (hero + contact) */
+  .hero-socials a,
+  .social .contact-icons a {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-flex;
+  }
+  .hero-socials a:hover,
+  .social .contact-icons a:hover {
+    transform: translateY(-4px) scale(1.12);
+  }
+
+  /* Blog / archive post thumbnails: zoom within a clipped rounded frame */
+  .post-list li .post-thumb-col {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .post-list-thumb {
+    border-radius: 12px;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .post-list li:hover .post-list-thumb {
+    transform: scale(1.05);
+  }
+
+  /* Photos & figures in posts / project galleries: zoom within the figure
+     (excludes publication previews, which get their own lift below). */
+  figure:not(.highlight):has(img.z-depth-1):not(:has(img.preview)) {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  figure:not(.highlight):has(img.z-depth-1):not(:has(img.preview)) img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  figure:not(.highlight):has(img.z-depth-1):not(:has(img.preview)):hover img {
+    transform: scale(1.05);
+  }
+
+  /* Publication preview thumbnail: lift + subtle zoom together */
+  .publications ol.bibliography li:hover .preview {
+    transform: translateY(-2px) scale(1.04);
+  }
+}

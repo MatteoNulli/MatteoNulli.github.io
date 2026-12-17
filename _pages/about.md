@@ -39,11 +39,19 @@ social: true # includes social icons at the bottom of the page
   </div>
 
   <div class="hero-right">
-    <img
-      class="hero-img"
-      src="{{ '/assets/img/presentazione.jpeg' | relative_url }}"
-      alt="Matteo Nulli"
-    />
+    <div class="hero-img-wrap">
+      <img
+        class="hero-img hero-img-primary"
+        src="{{ '/assets/img/presentazione.jpeg' | relative_url }}"
+        alt="Matteo Nulli"
+      />
+      <img
+        class="hero-img hero-img-alt"
+        src="{{ '/assets/img/hero_alt.jpeg' | relative_url }}"
+        alt="Matteo Nulli"
+        aria-hidden="true"
+      />
+    </div>
   </div>
 
 </section>
